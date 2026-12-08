@@ -7,6 +7,12 @@
    "ref": "main"
   },
   {
+   "name": "claude-ci-hardening",
+   "version": "v2.1.0-1-g3d73a83",
+   "date": "2026-12-08T18:27:08+00:00",
+   "ref": "claude/ci-hardening"
+  },
+  {
    "name": "firmware",
    "version": "2fc739a",
    "date": "2026-10-29T13:00:32+00:00",

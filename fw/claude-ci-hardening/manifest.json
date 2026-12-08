@@ -1,0 +1,30 @@
+{
+ "name": "Cardboard Bot",
+ "version": "v2.1.0-1-g3d73a83",
+ "ref": "claude/ci-hardening",
+ "sha": "3d73a832d5e7c9c754e37a27bc933500d7da1879",
+ "date": "2026-12-08T18:27:08+00:00",
+ "chip": "ESP32-C3",
+ "parts": [
+  {
+   "path": "bootloader.bin",
+   "offset": 0
+  },
+  {
+   "path": "partition-table.bin",
+   "offset": 32768
+  },
+  {
+   "path": "ota_data_initial.bin",
+   "offset": 57344
+  },
+  {
+   "path": "app.bin",
+   "offset": 131072
+  }
+ ],
+ "botcfg": {
+  "offset": 65536,
+  "size": 4096
+ }
+}
