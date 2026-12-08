@@ -1,9 +1,9 @@
 {
  "name": "Cardboard Bot",
- "version": "v2.1.0-1-g3d73a83",
+ "version": "v2.1.0-2-g4faf0d9",
  "ref": "claude/ci-hardening",
- "sha": "3d73a832d5e7c9c754e37a27bc933500d7da1879",
- "date": "2026-12-08T18:27:08+00:00",
+ "sha": "4faf0d933a70a00be7bded75546c963e1593b9c2",
+ "date": "2026-12-08T18:39:30+00:00",
  "chip": "ESP32-C3",
  "parts": [
   {

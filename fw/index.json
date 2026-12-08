@@ -8,8 +8,8 @@
   },
   {
    "name": "claude-ci-hardening",
-   "version": "v2.1.0-1-g3d73a83",
-   "date": "2026-12-08T18:27:08+00:00",
+   "version": "v2.1.0-2-g4faf0d9",
+   "date": "2026-12-08T18:39:30+00:00",
    "ref": "claude/ci-hardening"
   },
   {
