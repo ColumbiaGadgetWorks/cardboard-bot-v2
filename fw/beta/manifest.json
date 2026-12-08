@@ -1,9 +1,9 @@
 {
  "name": "Cardboard Bot",
- "version": "v2.1.0",
+ "version": "v2.1.0-3-g9b45d26",
  "ref": "main",
- "sha": "b159dbc3ffae89b382179e8f216fc2d6889f6bea",
- "date": "2026-11-20T16:19:38+00:00",
+ "sha": "9b45d26472d9a6768741c839a1fcd9a976413818",
+ "date": "2026-12-08T21:17:16+00:00",
  "chip": "ESP32-C3",
  "parts": [
   {
