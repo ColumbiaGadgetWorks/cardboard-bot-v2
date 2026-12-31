@@ -13,7 +13,7 @@ extern ctl_t g_ctl;
 void app_lock(void);
 void app_unlock(void);
 
-// ESC calibration: hold one output at a fixed pulse width while disarmed (-1 = off)
+// ESC calibration: hold one output at a fixed pulse width while disarmed; ends by itself, see ctl_calibrate
 void app_calibrate(int out, uint16_t us);
 
 typedef struct {

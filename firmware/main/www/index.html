@@ -156,7 +156,7 @@ table{border-collapse:collapse}td{padding:3px 10px 3px 0}
   <div class="card"><h3>Battery</h3><table>
     <tr><td>Pack</td><td id="dV">--</td></tr><tr><td id="dCl">Per cell</td><td id="dC">--</td></tr>
     <tr><td>Lowest since power-on</td><td id="dMin">--</td></tr></table>
-    <p class="small">The board measures the pack, not each cell. Charge state: watch the red LED by the USB-C port (on = charging, off = full).</p></div>
+    <p class="small">The board measures the pack, not each cell. The rev B board has no charger: charge the pack on a balance charger, unplugged from the robot.</p></div>
   <div class="card"><h3>Link</h3><table>
     <tr><td>Signal (RSSI)</td><td id="dR">--</td></tr><tr><td>Wi-Fi</td><td id="dS">--</td></tr><tr><td>Address</td><td id="dIp">--</td></tr><tr><td>Wi-Fi drops since power-on</td><td id="dDrop">--</td></tr><tr><td>Phones connected</td><td id="dN">--</td></tr></table></div>
   <div class="card"><h3>Robot</h3><table>
@@ -341,7 +341,7 @@ $$("[data-k$='.type']").forEach(t=>t.addEventListener("change",()=>{const i=t.da
 $$(".btnsel").forEach(s=>btnOptions(s,s.dataset.none));
 $$("[data-cal]").forEach(b=>b.onclick=()=>{const i=+b.dataset.cal,o=cfg.out[i],step=b.dataset.step;
   send({t:"cal",out:i,us:step==="max"?o.max:step==="min"?o.min:0});
-  toast(step==="max"?"Sending full throttle. Now power the ESC and wait for its beeps.":step==="min"?"Sending stop. Wait for the confirm beeps.":"Calibration done",5000)});
+  toast(step==="max"?"Sending full throttle for up to 30 seconds. Now power the ESC and wait for its beeps.":step==="min"?"Sending stop. Wait for the confirm beeps.":"Calibration done",5000)});
 let dirty=false;$("#settings").addEventListener("input",()=>dirty=true);
 function fillForm(){if(!cfg||dirty)return;$$("[data-k]").forEach(e=>{const v=getK(cfg,e.dataset.k);if(v===undefined)return;if(e.type==="checkbox")e.checked=!!v;else e.value=v})}
 $("#save").onclick=()=>{

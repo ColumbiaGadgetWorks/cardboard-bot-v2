@@ -59,6 +59,11 @@ typedef struct {
     bool prev_pressed[NUM_OUT];
     uint32_t esc_start;  // when the first ESC started spinning (0 = none)
     uint32_t low_wpn_since, low_drv_since;
+    float cells_v;       // battery reading that cell detection is waiting on to settle
+    uint32_t cells_since;
+    int8_t cal_out;      // output held for ESC calibration, -1 = none
+    uint16_t cal_us;
+    uint32_t cal_since;
     uint32_t last_step;
     bool have_step;
 } ctl_t;
@@ -70,6 +75,10 @@ void ctl_input(ctl_t *c, const ctl_input_t *in, uint32_t now_ms);
 void ctl_link_closed(ctl_t *c, uint32_t now_ms);
 bool ctl_arm(ctl_t *c, const bot_cfg_t *cfg, uint32_t now_ms);   // false: reason says why
 void ctl_disarm(ctl_t *c, const char *reason);
+// ESC calibration: hold one output at a fixed pulse width, only while disarmed (us 0 = stop).
+// Ends by itself on arming, disarming, losing the driving phone, or after CAL_MAX_MS.
+#define CAL_MAX_MS 30000
+bool ctl_calibrate(ctl_t *c, int out, uint16_t us, uint32_t now_ms);
 // Run every ~10 ms. out_avail[i] false: that pin is busy (IO3 reading the battery).
 void ctl_step(ctl_t *c, const bot_cfg_t *cfg, uint32_t now_ms, bool out_avail[NUM_OUT]);
 // Pulse width an output idles at (ESC stop / servo rest), 0 for off

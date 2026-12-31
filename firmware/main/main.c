@@ -22,16 +22,15 @@ bot_cfg_t g_cfg;
 ctl_t g_ctl;
 app_diag_t g_diag;
 static SemaphoreHandle_t mtx;
-static volatile int cal_out = -1;
-static volatile uint16_t cal_us;
 
 void app_lock(void) { xSemaphoreTake(mtx, portMAX_DELAY); }
 void app_unlock(void) { xSemaphoreGive(mtx); }
 
 void app_calibrate(int out, uint16_t us)
 {
-    cal_us = us;
-    cal_out = (us && out >= 0 && out < NUM_OUT) ? out : -1;
+    app_lock();
+    ctl_calibrate(&g_ctl, out, us, (uint32_t)(esp_timer_get_time() / 1000));
+    app_unlock();
 }
 
 const char *app_version(void) { return esp_app_get_description()->version; }
@@ -75,8 +74,6 @@ static void control_task(void *arg)
         mr = g_ctl.motor[1];
         memcpy(us, g_ctl.out_us, sizeof(us));
         led = g_ctl.led;
-        int co = cal_out;
-        if (co >= 0 && !g_ctl.armed) us[co] = cal_us;
         if (vb > 2.0f && (g_diag.vmin < 0 || vb < g_diag.vmin)) g_diag.vmin = vb;
         app_unlock();
         hw_motors(ml, mr);

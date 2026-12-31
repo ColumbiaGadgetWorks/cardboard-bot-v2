@@ -22,9 +22,9 @@ ESP-IDF 5.3 firmware for the Seeed XIAO ESP32-C3 on the CGW main board (`hardwar
 | Status light | White blink: starting or updating · cyan double blink: joining Wi-Fi · slow cyan blink: backup access point open · blue pulse: waiting for a phone · green: connected, safe · red: armed (fast flash: weapon running) · amber flash: link lost · purple blink: battery low |
 | Updates | Two app slots with automatic rollback: a new version that doesn't stay up for 10 s is replaced by the old one. Update from the phone (upload `app.bin`) or let the robot download from GitHub Pages. Blocked while armed. |
 
-The charger has no data line to the ESP32, so the firmware can't tell when it's charging. Charge
-state is the red LED by the USB-C port. Cell voltages are also not measured separately: the board
-reads the pack (VSYS ÷ 4 on GPIO3), and the page shows pack ÷ 2 per cell.
+The rev B board has no charger: charge the pack on a balance charger, unplugged from the robot. Cell
+voltages are not measured separately: the board reads the pack (÷ 6 on GPIO3), and the page shows the
+pack voltage divided by the number of cells.
 
 ## Pins and features
 
