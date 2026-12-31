@@ -7,6 +7,12 @@
    "ref": "main"
   },
   {
+   "name": "claude-audit-fixes",
+   "version": "v2.1.0-4-g57200f6",
+   "date": "2026-12-31T15:21:07+00:00",
+   "ref": "claude/audit-fixes"
+  },
+  {
    "name": "claude-ci-hardening",
    "version": "v2.1.0-2-g4faf0d9",
    "date": "2026-12-08T18:39:30+00:00",
