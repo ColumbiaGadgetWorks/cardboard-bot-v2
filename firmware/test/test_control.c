@@ -224,7 +224,7 @@ static void test_battery(void)
     reset();
     ctl_input_t in = {0};
     in.ax[AX_LY] = 127;
-    run(&in, 100);
+    run(&in, 700);
     ctl_arm(&c, &cfg, now);
     c.vbat = 6.3f;   // below the weapon cut-off
     run(&in, 1000);
@@ -294,6 +294,49 @@ static void test_features(void)
     CHECK(p.pins.ain1 == 2 && p.pins.ain2 == 8);
 }
 
+static void test_calibration(void)
+{
+    ctl_input_t in = {0};
+    reset();
+    cfg.out[0].type = OUT_ESC;
+    uint16_t stop = cfg.out[0].min_us, full = cfg.out[0].max_us;
+    CHECK(!ctl_calibrate(&c, 0, full, now));   // nobody is driving
+    run(&in, 100);
+    CHECK(ctl_calibrate(&c, 0, full, now));
+    run(&in, 100);
+    CHECK(c.out_us[0] == full);
+    // "Done" ends it
+    ctl_calibrate(&c, 0, 0, now);
+    run(&in, 20);
+    CHECK(c.out_us[0] == stop);
+    // arming ends it, and disarming does not bring it back
+    ctl_calibrate(&c, 0, full, now);
+    run(&in, 50);
+    CHECK(ctl_arm(&c, &cfg, now));
+    run(&in, 100);
+    CHECK(c.out_us[0] == stop);
+    CHECK(!ctl_calibrate(&c, 0, full, now));   // refused while armed
+    ctl_disarm(&c, "Disarmed");
+    run(&in, 500);
+    CHECK(c.out_us[0] == stop);
+    // losing the phone ends it, and it stays ended when the phone comes back
+    ctl_calibrate(&c, 0, full, now);
+    run(NULL, cfg.safe.fs_ms + 100);
+    CHECK(c.out_us[0] == stop);
+    run(&in, 200);
+    CHECK(c.out_us[0] == stop);
+    ctl_calibrate(&c, 0, full, now);
+    ctl_link_closed(&c, now);
+    run(&in, 20);
+    CHECK(c.out_us[0] == stop);
+    // it ends by itself
+    ctl_calibrate(&c, 0, full, now);
+    run(&in, CAL_MAX_MS - 1000);
+    CHECK(c.out_us[0] == full);
+    run(&in, 1100);
+    CHECK(c.out_us[0] == stop);
+}
+
 static void test_cells(void)
 {
     // 3S pack: detected at power-on, thresholds scale (3.2 V / cell = 9.6 V weapon lockout)
@@ -301,7 +344,7 @@ static void test_cells(void)
     c.vbat = 12.0f;
     ctl_input_t in = {0};
     in.ax[AX_LY] = 127;
-    run(&in, 100);
+    run(&in, 700);
     CHECK(c.cells == 3);
     ctl_arm(&c, &cfg, now);
     c.vbat = 9.4f;
@@ -314,8 +357,18 @@ static void test_cells(void)
     c.vbat = 0.5f;
     run(&in, 50);
     c.vbat = 7.9f;
-    run(&in, 50);
+    run(&in, 700);
     CHECK(c.cells == 2 && !c.weapon_lock && !c.drive_lock);
+    // a 3S pack whose filtered reading climbs through 2S voltages is still counted as 3S
+    c.vbat = 0.5f;
+    run(&in, 50);
+    for (int i = 0; i <= 40; i++) {
+        c.vbat = 2.5f + i * 9.0f / 40;
+        run(&in, 10);
+        CHECK(c.cells == 0);
+    }
+    run(&in, 700);
+    CHECK(c.cells == 3);
     // old settings files held 2S pack voltages
     bot_cfg_t p;
     cfg_defaults(&p);
@@ -381,6 +434,7 @@ int main(void)
     test_outputs();
     test_battery();
     test_features();
+    test_calibration();
     test_cells();
     test_image();
     test_nets();
